@@ -46,7 +46,6 @@ bool Character::handleEvent(const sf::Event& event,sf::RenderWindow*window)
         {
             if(map){
 
-                std::cerr << "F key pressed, trying to pick up the nearest weapon." << std::endl;
                 Entity* NearestWeapon = map->GetClosestItem(getPosition());
                 if(NearestWeapon)
                 {
@@ -61,14 +60,11 @@ bool Character::handleEvent(const sf::Event& event,sf::RenderWindow*window)
                             chest->takeItem(weapon); // Take the item away from the chest
                         }else 
                         {
-                            std::cerr << "Nearest entity is not a Weapon2 or Chest." << std::endl;
                             return false; // Exit if the nearest entity is not a weapon or chest
                         }
                         weapon->switchHold(true, this); // Switch hold state to true
                         inventory->addWeapon(weapon); // Add the nearest weapon to the inventory
                     }
-                } else {
-                    std::cerr << "No nearest weapon found." << std::endl;
                 }
             }
         }
@@ -158,7 +154,6 @@ bool Character::isDeath() const
 void Character::takeDamage(int damage)
 {
     attributes.TakeDamage(damage);
-    std::cerr << "Character took " << damage << " damage. Current health: " << attributes.getHealth() << std::endl;
     if (isDeath()) {   
         attributes.TakeDamage(attributes.getHealth()); 
     }

@@ -43,7 +43,6 @@ Hitbox Entity::getHitbox() const
 }
 Hitbox Entity::getBodyHitbox() const
 {
-    assert(hitbox.isExist());
     if (bodyHitbox.isExist())return bodyHitbox; 
     return getHitbox(); 
 }

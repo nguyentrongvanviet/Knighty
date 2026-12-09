@@ -15,9 +15,6 @@ void HoldLaserAnimation::ReCalculateScale(){
         scale = distance / spriteWidth;
         sprite.setScale(scale, 1.0f);
         supportSprite.setScale(scale, 1.0f);
-    } else
-    {
-        std::cerr << "WARNING : HoldLaserAnimation owner is null." << std::endl;
     }
     
 }
@@ -34,16 +31,11 @@ MovingAnimation(texture, sf::Vector2u(1.f, 1.f), 0, position, 1.0f, middlePositi
     sprite.setOrigin(0.0f, sprite.getGlobalBounds().height / 2.0f); // Center the sprite vertically
     supportSprite.setScale(scale, 1.0f);
     supportSprite.setOrigin(0.0f, supportSprite.getGlobalBounds().height / 2.0f); // Center the sprite vertically
-    std::cerr << "Trying to load the ball texture." << std::endl;
     BallTexture = new sf::Texture();
     if(BallTexture->loadFromFile("Media/Assets/Projectiles/LaserBall.png")) {
-        std::cerr << "Ball texture loaded successfully." << std::endl;
         ballSprite1.setTexture(*BallTexture);
         ballSprite2.setTexture(*BallTexture);
-    } else {
-        std::cerr << "Failed to load LaserBall texture." << std::endl;
     }
-    std::cerr << "Ball texture loaded successfully." << std::endl;
 }
 
 void HoldLaserAnimation::update(sf::Time dt) {

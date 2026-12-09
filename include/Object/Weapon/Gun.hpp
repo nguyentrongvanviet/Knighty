@@ -16,7 +16,6 @@ public:
     void update(sf::Time dt) override;
 
     Weapon* clone() override{
-        std::cerr << "Cloning Gun with cooldown : " << cooldownTime << std::endl;
         return new Gun(holder, cooldownTime, damage, speed); // Create a new instance of Gun
     };
 };

@@ -60,7 +60,6 @@ ChestAnimation::ChestAnimation(Object* owner, float scalex, float scaley, std::s
 	leftSprite->setPosition(sf::Vector2f((owner->getPosition().x + 6) * scalex, (owner->getPosition().y + 3) * scaley));
 	rightSprite->setPosition(sf::Vector2f((owner->getPosition().x + 29) * scalex, (owner->getPosition().y + 3) * scaley));
 	this->items->position = sf::Vector2f((owner->getPosition().x + 18) * scalex, (owner->getPosition().y + 10) * scaley);
-	std::cerr << this->items->name << " position: " << this->items->position.x << ", " << this->items->position.y << std::endl;
 }
 
 ChestAnimation::~ChestAnimation()
@@ -118,10 +117,8 @@ void ChestAnimation::deactivate()
 }
 void ChestAnimation::update(sf::Time dt)
 {
-	//std::cout << "UPDATING" << std::endl;
 	if (state == Activating)
 	{
-		//std::cout << state << " " << End << std::endl;
 		sf::Vector2f L = leftSprite->getPosition();
 		L.x -= distance * dt.asSeconds();
 		sf::Vector2f R = rightSprite->getPosition();

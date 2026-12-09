@@ -44,10 +44,6 @@ void Hitbox::update(sf::Sprite const & sprite)
     hitbox.left = sprite.getPosition().x - hitbox.width / 2;
     hitbox.top = sprite.getPosition().y - hitbox.height / 2;
 }
-void Hitbox::print()const
-{
-	std::cout << hitbox.left << " " << hitbox.top << " " << hitbox.left + hitbox.width << " " << hitbox.top + hitbox.height << std::endl;
-}
 void Hitbox::extend(float len)
 {
     hitbox.left -= len;

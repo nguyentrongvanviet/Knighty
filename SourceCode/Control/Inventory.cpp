@@ -4,8 +4,6 @@ void Inventory::addWeapon(std::shared_ptr<Weapon2> weapon) {
     if (weapons.size() < MaxWeapon) {
         weapons.push_back(weapon);
         CurrentWeaponIndex = weapons.size() - 1; // Set the current weapon to the newly added one
-    } else {
-        std::cerr << "Inventory is full, cannot add more weapons." << std::endl;
     }
 }
 
@@ -14,8 +12,6 @@ void Inventory::addWeapon(std::shared_ptr<Weapon2> weapon, Entity *owner) {
         weapon->switchHold(true, owner); // Set the weapon to be held by the owner
         weapons.push_back(std::move(weapon));
         CurrentWeaponIndex = weapons.size() - 1; // Set the current weapon to the newly added one
-    } else {
-        std::cerr << "Inventory is full, cannot add more weapons." << std::endl;
     }
 }
 
@@ -26,8 +22,6 @@ void Inventory::removeWeapon(std::shared_ptr<Weapon2> weapon) {
         weapon->switchHold(false);
         weapons.erase(it);
         CurrentWeaponIndex = std::max(0, CurrentWeaponIndex - 1); // Adjust index if necessary
-    } else {
-        std::cerr << "Weapon not found in inventory." << std::endl;
     }
 }
 
@@ -36,27 +30,21 @@ void Inventory::removeWeapon(std::shared_ptr<Weapon2> weapon) {
 void Inventory::activateWeapon(Entity* target) {
     if (CurrentWeaponIndex < weapons.size()) {
         weapons[CurrentWeaponIndex]->activate(target);
-    } else {
-        //std::cerr << "No weapon is currently selected." << std::endl;
     }
 }
 
-void Inventory::activateSkill(Entity* user) {
-    std::cerr << "Activating skill at index: " << CurrentSkillIndex << std::endl;
+void Inventory::activateSkill(Entity*) {
 }
 
 void Inventory::SwitchWeapon() {
     if (weapons.empty()) {
-        std::cerr << "No weapons in inventory to switch." << std::endl;
         return;
     }
     CurrentWeaponIndex = (CurrentWeaponIndex + 1) % weapons.size();
-    std::cerr << "Switched to weapon at index: " << CurrentWeaponIndex << std::endl;
 }
 
 void Inventory::SwitchRandomWeapon() {
     if (weapons.empty()) {
-        std::cerr << "No weapons in inventory to switch." << std::endl;
         return;
     }
     int newIndex;
@@ -64,14 +52,12 @@ void Inventory::SwitchRandomWeapon() {
         newIndex = rand() % weapons.size();
     } while (newIndex == CurrentWeaponIndex && weapons.size() > 1); // Ensure a different weapon is selected
     CurrentWeaponIndex = newIndex;
-    std::cerr << "Switched to random weapon at index: " << CurrentWeaponIndex << std::endl;
 }
 
 std::shared_ptr<Weapon2> Inventory::getCurrentWeapon() const {
     if (CurrentWeaponIndex < weapons.size()) {
         return weapons[CurrentWeaponIndex];
     } else {
-        //std::cerr << "No current weapon available." << std::endl;
         return nullptr;
     }
 }
@@ -122,7 +108,5 @@ void Inventory::removeCurrentWeapon() {
     if (CurrentWeaponIndex < weapons.size()) {
         auto weaponToRemove = getCurrentWeapon();
         removeWeapon(weaponToRemove);
-    } else {
-        std::cerr << "No current weapon to remove." << std::endl;
     }
 }

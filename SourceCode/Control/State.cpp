@@ -20,7 +20,6 @@ State::State(StateStack& stack, Context context)
 , mContext(context)
 {
 	weaponLoader = new WeaponLoader(this); // Initialize the weapon loader with the current state
-	std::cerr << "State created: " << this << " -------------------- " << std::endl;
 	
 }
 
@@ -90,9 +89,6 @@ void State::popEntityNoDelete(Entity* entity)
 		if (entity && std::find(map->PopQueueEntitiesNoDelete.begin(), map->PopQueueEntitiesNoDelete.end(), entity) == map->PopQueueEntitiesNoDelete.end())
 		{
 			map->PopQueueEntitiesNoDelete.push_back(entity);
-		} else 
-		{
-			std::cerr << "Entity already in PopQueueEntitiesNoDelete or is null." << std::endl;
 		}
 	}
 }
@@ -130,7 +126,6 @@ Entity* State::GetClosestItem(sf::Vector2f position) const
 {
 	float ClosestDistance = 10000.0f; // Define a distance threshold for "closest"
 	Entity* closestEntity = nullptr;
-	std::cerr << "Address of the state : " << this << std::endl;
 	if(map)
 	{
 		for(const auto& entity : map->entities)

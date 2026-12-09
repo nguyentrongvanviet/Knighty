@@ -8,7 +8,6 @@ void RangedWeaponBehavior::activate(Weapon2& self, Entity* target){
         sf::Vector2f SpawnPosition = self.GetProjectileSpawnPosition();
         sf::Vector2f direction =  sf::Vector2f(posX, posY) - SpawnPosition;
 
-        //std::cerr << "Projectile speed X: " << projectileSpeedX << ", Y: " << projectileSpeedY << std::endl;
         float offsetAngle = dist(rng); // Randomly offset the angle within the spread range
         float cosA = std::cos(offsetAngle * 3.14159265358979323846f / 180.0f); // Convert angle to radians
         float sinA = std::sin(offsetAngle * 3.14159265358979323846f / 180.0f); // Convert angle to radians
@@ -22,8 +21,7 @@ void RangedWeaponBehavior::activate(Weapon2& self, Entity* target){
         Projectile2 *proj = nullptr;
         try{
             proj = projectileLoader.LoadProjectile(ProjectileName, SpawnPosition, sf::Vector2f(projectileSpeedX + SpawnPosition.x, projectileSpeedY + SpawnPosition.y));
-        } catch (const std::exception& e) {
-            std::cerr << "Error creating projectile: " << e.what() << std::endl;
+        } catch (const std::exception&) {
             return; // Exit if projectile creation fails
         }
         proj->position = SpawnPosition; // Set the projectile's position to the spawn position

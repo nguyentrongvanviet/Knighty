@@ -32,7 +32,6 @@ Game::Game()
 			load<sf::Texture>(Textures::ID::GoblinExecutor, "Media/Assets/Mobs/Enemy/GoblinExecutor.png");
 			load<sf::Texture>(Textures::ID::GoblinMageRoyal, "Media/Assets/Mobs/Enemy/GoblinMageRoyal.png");
 			load<sf::Texture>(Textures::ID::GoblinMageSorcerer, "Media/Assets/Mobs/Enemy/GoblinMageSorcerer.png");
-			load<sf::Texture>(Textures::ID::GoblinMageRoyal, "Media/Assets/Mobs/Enemy/GoblinMageRoyal.png");
 			load<sf::Texture>(Textures::ID::GoblinSupport, "Media/Assets/Mobs/Enemy/GoblinSupport.png");
 			load<sf::Texture>(Textures::ID::GoblinWarrior, "Media/Assets/Mobs/Enemy/GoblinWarrior.png");
 			load<sf::Texture>(Textures::ID::MadScientist, "Media/Assets/Mobs/Enemy/MadScientist.png");
@@ -55,7 +54,6 @@ Game::Game()
 			load<sf::Texture>(Textures::ID::ShieldIcon, "Media/Assets/TileSets/HUD/shieldicon.png");
 			load<sf::Texture>(Textures::ID::ManaIcon, "Media/Assets/TileSets/HUD/manaicon.png");
 			load<sf::Texture>(Textures::ID::FuryIcon, "Media/Assets/TileSets/HUD/furyicon.png");
-			load<sf::Texture>(Textures::ID::ManaIcon, "Media/Assets/TileSets/HUD/manabar.png");
 
 			load<sf::Texture>(Textures::ID::HeartBar, "Media/Assets/TileSets/HUD/heartbar.png");
 			load<sf::Texture>(Textures::ID::HUDBar, "Media/Assets/TileSets/HUD/bar.png");

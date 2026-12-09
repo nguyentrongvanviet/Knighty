@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10171d">
+  <meta name="description" content="Rủ bạn vào phòng Knighty, khám phá khu rừng và cùng đánh boss.">
+  <title>Knighty · Co-op</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer type="module" src="/client.mjs"></script>
+</head>
+<body>
+  <canvas id="game" aria-label="Bản đồ và màn chơi Knighty"></canvas>
+  <div id="front" class="front">
+    <main class="gate">
+      <div class="logo-icon" aria-hidden="true"><span></span></div>
+      <h1>Knighty</h1>
+      <p class="tagline">Co-op online · 2–4 người</p>
+      <form id="join-form">
+        <div class="fields">
+          <label for="player-name">Tên hiệp sĩ</label>
+          <input id="player-name" type="text" maxlength="18" placeholder="Tên của bạn" autocomplete="nickname">
+          <label for="room-code">Mã phòng</label>
+          <div class="join-row">
+            <input id="room-code" type="text" placeholder="VD · M7K4TA" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false">
+            <button id="join" type="submit">Vào phòng</button>
+          </div>
+        </div>
+        <button id="create" class="primary" type="button">Tạo phòng mới</button>
+        <p id="gate-status" class="feedback" role="status"></p>
+      </form>
+    </main>
+    <div class="controls-hint">
+      <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Di chuyển</span>
+      <span><kbd>Space</kbd> hoặc chuột để đánh</span>
+      <span><kbd>E</kbd> Qua lối đi</span>
+    </div>
+  </div>
+
+  <main id="hud" class="hud" hidden>
+    <section class="room-box" aria-label="Thông tin phòng">
+      <div class="room-head"><strong>Knighty</strong><span id="zone">Sảnh</span></div>
+      <div class="room-meta">
+        <div><small>Mã phòng</small><b id="room-label"></b></div>
+        <button id="invite" type="button">Sao chép link</button>
+      </div>
+      <p id="room-status" class="feedback" role="status"></p>
+    </section>
+    <section class="party-box" aria-label="Đội của bạn">
+      <div class="party-head"><strong>Đội của bạn</strong><span id="player-count"></span></div>
+      <ul id="party"></ul>
+      <button id="leave" class="quiet" type="button">Rời phòng</button>
+    </section>
+    <section class="stage-box" aria-label="Điều khiển trận đấu">
+      <p id="objective"></p>
+      <button id="stage-action" class="primary" type="button" hidden></button>
+    </section>
+    <section id="touch" class="touch" aria-label="Điều khiển cảm ứng">
+      <div class="directions">
+        <button type="button" data-key="w" aria-label="Di chuyển lên">↑</button>
+        <button type="button" data-key="a" aria-label="Di chuyển trái">←</button>
+        <button type="button" data-key="s" aria-label="Di chuyển xuống">↓</button>
+        <button type="button" data-key="d" aria-label="Di chuyển phải">→</button>
+      </div>
+      <div class="touch-actions">
+        <button id="touch-passage" type="button" data-key="e" hidden>Qua lối</button>
+        <button class="primary" type="button" data-key=" " aria-label="Tấn công">Đánh</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -6,7 +6,6 @@ std::shared_ptr<Weapon2> WeaponLoader::LoadWeapons(std::string weaponName) {
     ProjectileLoader projectileLoader(mState);
     std::ifstream file = std::ifstream(filePath);
     if (!file.is_open()) {
-        std::cerr << "Failed to open weapon file: " << weaponName << std::endl;
         throw std::runtime_error("Failed to open weapon file: " + weaponName);
     }
     json weaponData;
@@ -14,7 +13,6 @@ std::shared_ptr<Weapon2> WeaponLoader::LoadWeapons(std::string weaponName) {
     if (!weaponData.contains(weaponName)) {
         throw std::runtime_error("Weapon not found: " + weaponName);
     }
-    std::cerr << "Start building weapon : " << weaponName << std::endl;
     // Create a WeaponBuilder instance
     WeaponBuilder builder = WeaponBuilder::create(weaponData[weaponName]["name"].get<std::string>(), 
                                                   sf::Vector2f(weaponData[weaponName]["position"]["x"], weaponData[weaponName]["position"]["y"]), 
@@ -65,7 +63,6 @@ std::shared_ptr<Weapon2> WeaponLoader::LoadWeapons(std::string weaponName) {
 }
 
 std::shared_ptr<Weapon2> WeaponLoader::LoadRandomWeapon() {
-    std::cerr << "Creating a random weapon\n";
     std::ifstream file = std::ifstream(filePath);
     if (!file.is_open()) {
         throw std::runtime_error("Failed to open weapon file for random weapon selection.");
@@ -82,7 +79,6 @@ std::shared_ptr<Weapon2> WeaponLoader::LoadRandomWeapon() {
     auto it = weaponData.begin();
     std::advance(it, rand() % weaponData.size()); // Randomly select a weapon
     std::string randomWeaponName = it.key();
-    std::cerr << "Random weapon selected: " << randomWeaponName << std::endl;
     // close the file after reading
     file.close();
     return LoadWeapons(randomWeaponName);

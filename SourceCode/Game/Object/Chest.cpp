@@ -61,7 +61,5 @@ void Chest::setItems(std::shared_ptr<Weapon2> newItems)
 	if (auto chestAnim = dynamic_cast<ChestAnimation*>(interactingAnimation.get())) {
 		chestAnim->setItems(newItems);
 		items = newItems; // Update the items in the chest
-	} else {
-		std::cerr << "Error: interactingAnimation is not of type ChestAnimation." << std::endl;
 	}
 }

@@ -30,37 +30,22 @@ public:
         );  
         statusEffect.push_back(std::make_shared<FollowCameraEffect>(cameraManager, this)); // Add follow camera effect
         
-        try {
-            inventory->addWeapon(weaponLoader.LoadWeapons("AK47"), this); // Load the weapon from JSON file
-        } catch (const std::exception& e) {
-            std::cerr << "Failed to create inventory: " << e.what() << std::endl;
-        }
-        inventory->addWeapon(weaponLoader.LoadWeapons("Sword"), this); // Load the Sword weapon from JSON file
-
-        try {
-            inventory->addWeapon(weaponLoader.LoadWeapons("ThrowBomb"), this); // Load the ThrowBomb weapon from JSON file
-        } catch (const std::exception& e) {
-            std::cerr << "Failed to load ThrowBomb weapon: " << e.what() << std::endl;
-        }
-
-        try {
-            inventory->addWeapon(weaponLoader.LoadWeapons("Laser Gun"), this); // Load the Laser Gun weapon from JSON file
-        } catch (const std::exception& e) {
-            std::cerr << "Failed to load Laser Gun weapon: " << e.what() << std::endl;
-        }
-        try
+        auto loadOptionalWeapon = [&](const char* weaponName)
         {
-            inventory->addWeapon(weaponLoader.LoadWeapons("Staff"), this); 
+            try {
+                inventory->addWeapon(weaponLoader.LoadWeapons(weaponName), this);
+            } catch (const std::exception&) {
+                // The Knight can still start with the required sword.
+            }
+        };
+
+        loadOptionalWeapon("AK47");
+        inventory->addWeapon(weaponLoader.LoadWeapons("Sword"), this);
+        for (const char* weaponName : {"ThrowBomb", "Laser Gun", "Staff"}) {
+            loadOptionalWeapon(weaponName);
         }
-        catch(const std::exception& e)
-        {
-            std::cerr << e.what() << '\n';
-        }
-        
-        
+
         movingAnimation->speed = 600.0f;
-        // Initialize the knight-specific properties here
-        std::cerr << "Knight load successfully\n";
     }
     ~Knight() override = default; // Default destructor
     Hitbox getHitbox() const 

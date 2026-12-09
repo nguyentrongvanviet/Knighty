@@ -164,5 +164,4 @@ void Weapon2::setSound(std::string soundPath) {
     }
     if(!soundBuffer.loadFromFile(soundPath))abort(); // Load the sound from the specified path
 	sound.setBuffer(soundBuffer); // Set the sound buffer for the sound
-    //std::cerr << "Sound set : "<< soundPath << std::endl;
 }

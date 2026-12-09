@@ -16,8 +16,7 @@ void MeleeWeaponBehavior::activate(Weapon2& self, Entity* target) {
         SpawnerPosition, 
         sf::Vector2f(SpawnerPosition + direction) // Set the target position for the projectile
     );
-    } catch (const std::exception& e) {
-        std::cerr << "Error creating projectile: " << e.what() << std::endl;
+    } catch (const std::exception&) {
         return; // Exit if projectile creation fails
     }
     
@@ -26,10 +25,8 @@ void MeleeWeaponBehavior::activate(Weapon2& self, Entity* target) {
     proj->updateHitboxOnPosition(); // Update the hitbox position based on the entity's current position
    
     proj->update(sf::seconds(0)); // Initialize the projectile's animation
-    std::cerr << "Projectile created: " << ProjectileName << " at address: " << Worldmap << std::endl;
     if(Worldmap) 
     {
         Worldmap->pushEntity(proj);
     }
-    std::cerr << "Melee attack activated: " << ProjectileName << '\n';
 } 

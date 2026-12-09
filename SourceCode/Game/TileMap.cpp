@@ -43,7 +43,6 @@ bool TileMap::loadFromFile(const std::string& jsonFile)
     File = jsonFile ; 
     std::ifstream file(jsonFile) ;  
     if(!file.is_open())return false ;
-    std::cerr << "Loading tilemap from file: " << jsonFile << std::endl;
     json datafile ; 
     file >> datafile  ; 
     for(auto &data: datafile["maps"] )
@@ -83,7 +82,6 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
 
             // Load the tileset texture from the resolved path
             if (!tileset.texture.loadFromFile(resolvedImagePath.string())) {
-                std::cerr << "Failed to load tileset texture from: " << resolvedImagePath.string() << std::endl;
                 return false;
             }
             tileset.File = resolvedImagePath.string();
@@ -102,7 +100,6 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
                 {
                     abort(); 
                 }
-                else std::cerr << "RIGHT " << std::endl;
                 Tileset tileset;
                 std::string imagePath = tiles["image"];
                 // Resolve imagePath relative to the JSON file's directory
@@ -111,9 +108,7 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
                 std::filesystem::path resolvedImagePath = jsonDir / imagePath;
 
                 // Load the tileset texture from the resolved path
-                std::cerr << imagePath << std::endl;
                 if (!tileset.texture.loadFromFile(resolvedImagePath.string())) {
-                    std::cerr << "Failed to load tileset texture from: " << resolvedImagePath.string() << std::endl;
                     return false;
                 }
                 tileset.File = resolvedImagePath.string();
@@ -156,7 +151,7 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
             layer->visible = layerData["visible"];
             layer->texture.loadFromFile(resolvedImagePath.string());
             layer->sprite.setTexture(layer->texture);
-            layer->sprite.setPosition(layerData["x"] + x, layerData["y"] + y);
+            layer->sprite.setPosition(layerData["x"].get<float>() + x, layerData["y"].get<float>() + y);
         }
         else if (layerData["type"] == "tilelayer")
         {
@@ -167,7 +162,7 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
             layer->visible = layerData["visible"];
             layer->width = layerData["width"];
             layer->height = layerData["height"];
-            layer->setPosition(layerData["x"] + x, layerData["y"] + y);
+            layer->setPosition(layerData["x"].get<float>() + x, layerData["y"].get<float>() + y);
             // Load tile data
             layer->vertices.resize(tilesets.back().size());
             for (size_t i = 0; i < tilesets.back().size(); ++i) {
@@ -217,17 +212,18 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
             layer->type = Layer::ObjectGroup;
             layer->name = layerData["name"];
             layer->visible = layerData["visible"];
-            layer->setPosition(layerData["x"] + x, layerData["y"] + y);
+            layer->setPosition(layerData["x"].get<float>() + x, layerData["y"].get<float>() + y);
             // Load object
             for (auto& objectData : layerData["objects"])
             {
+                const sf::Vector2f position(objectData["x"].get<float>() + x,
+                                            objectData["y"].get<float>() + y);
                 if (objectData["type"] == "Collider")
                 {
                     layer->entities.push_back(new Entity(
                         "Collider",
-                        sf::Vector2f(objectData["x"] + x, objectData["y"] + y),
-                        sf::FloatRect(objectData["x"] + x,
-                            objectData["y"] + y,
+                        position,
+                        sf::FloatRect(position.x, position.y,
                             objectData["width"],
                             objectData["height"])
                     ));
@@ -236,59 +232,59 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
                 {
                     if (objectData["name"] == "StartingPoint")
                     {
-                        startingPoint = sf::Vector2f(objectData["x"] + x, objectData["y"] + y);
+                        startingPoint = position;
                     }
                     else if (objectData["name"] == "Zulan")
                     {
-                        spawnPoints.push_back(std::make_pair("Zulan", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("Zulan", position));
                     }
                     else if (objectData["name"] == "GoblinShooter")
                     {
-                        spawnPoints.push_back(std::make_pair("GoblinShooter", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("GoblinShooter", position));
                     }
                     else if (objectData["name"] == "GoblinWarrior")
                     {
-                        spawnPoints.push_back(std::make_pair("GoblinWarrior", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("GoblinWarrior", position));
                     }
                     else if (objectData["name"] == "GoblinSupport")
                     {
-                        spawnPoints.push_back(std::make_pair("GoblinSupport", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("GoblinSupport", position));
                     }
                     else if (objectData["name"] == "GoblinExecutor")
                     {
-                        spawnPoints.push_back(std::make_pair("GoblinExecutor", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("GoblinExecutor", position));
                     }
                     else if (objectData["name"] == "GoblinMageRoyal")
                     {
-                        spawnPoints.push_back(std::make_pair("GoblinMageRoyal", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("GoblinMageRoyal", position));
                     }
                     else if (objectData["name"] == "GoblinMageSorcerer")
                     {
-                        spawnPoints.push_back(std::make_pair("GoblinMageSorcerer", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("GoblinMageSorcerer", position));
                     }
                     else if (objectData["name"] == "MadScientist")
                     {
-                        spawnPoints.push_back(std::make_pair("MadScientist", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("MadScientist", position));
                     }
                     else if (objectData["name"] == "Boar")
                     {
-                        spawnPoints.push_back(std::make_pair("Boar", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("Boar", position));
                     }
                     else if (objectData["name"] == "SwordMinion")
                     {
-                        spawnPoints.push_back(std::make_pair("SwordMinion", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("SwordMinion", position));
                     }
                     else if (objectData["name"] == "RifleMinion")
                     {
-						spawnPoints.push_back(std::make_pair("RifleMinion", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+						spawnPoints.push_back(std::make_pair("RifleMinion", position));
                     }
                     else if (objectData["name"] == "BlunderbussPistolMinion")
                     {
-						spawnPoints.push_back(std::make_pair("BlunderbussPistolMinion", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+						spawnPoints.push_back(std::make_pair("BlunderbussPistolMinion", position));
                     }
                     else if(objectData["name"] == "GoblinPriest")
                     {
-                        spawnPoints.push_back(std::make_pair("GoblinPriest", sf::Vector2f(objectData["x"] + x, objectData["y"] + y)));
+                        spawnPoints.push_back(std::make_pair("GoblinPriest", position));
 					}
                 }
                 else 
@@ -304,90 +300,42 @@ bool TileMap::load(const std::string& jsonFile,int x , int y,int height, int wid
                             break;
                         }
                     }
-					auto& tile = tilesets.back()[tilesetIndex];
+                    const auto& tile = tilesets.back()[tilesetIndex];
+                    const float objectHeight = objectData["height"].get<float>();
+                    const float scaleX = objectData["width"].get<float>() / tile.tileWidth;
+                    const float scaleY = objectHeight / tile.tileHeight;
+                    const sf::Vector2f spritePosition(position.x, position.y - objectHeight);
+                    const auto& tileHitbox = tile.hitbox.hitbox;
+                    const sf::FloatRect hitbox(
+                        spritePosition.x + tileHitbox.left * scaleX,
+                        spritePosition.y + tileHitbox.top * scaleY,
+                        tileHitbox.width * scaleX,
+                        tileHitbox.height * scaleY);
+
                     if (objectData["name"] == "Chest")
                     {
-                        float scalex = float(objectData["width"]) / tile.tileWidth;
-                        float scaley = float(objectData["height"]) / tile.tileHeight;
-                        layer->entities.push_back(
-                            new Chest
-                            (
-                                sf::Vector2f(objectData["x"] + x, objectData["y"] + y - float(objectData["height"])),
-                                sf::FloatRect(x + objectData["x"] + tile.hitbox.hitbox.left * scalex, y + objectData["y"] - objectData["height"] + tile.hitbox.hitbox.top * scaley, tile.hitbox.hitbox.width * scalex, tile.hitbox.hitbox.height * scaley),
-                                scalex,
-                                scaley
-                            )
-                        );
-                    } else if (objectData["name"] == "ExplosiveBarrel")
+                        layer->entities.push_back(new Chest(spritePosition, hitbox, scaleX, scaleY));
+                    }
+                    else if (objectData["name"] == "ExplosiveBarrel")
                     {
-                        float scalex = float(objectData["width"]) / tile.tileWidth;
-                        float scaley = float(objectData["height"]) / tile.tileHeight;
-                        layer->entities.push_back(
-                            new ExplosiveBarrel
-                            (
-                                sf::Vector2f(objectData["x"] + x, objectData["y"] + y - float(objectData["height"])),
-                                sf::FloatRect(x + objectData["x"] + tile.hitbox.hitbox.left * scalex, y + objectData["y"] - objectData["height"] + tile.hitbox.hitbox.top * scaley, tile.hitbox.hitbox.width * scalex, tile.hitbox.hitbox.height * scaley),
-                                scalex,
-                                scaley
-                            )
-                        );
-                    }else if (objectData["name"] == "Barrel")
+                        layer->entities.push_back(new ExplosiveBarrel(spritePosition, hitbox, scaleX, scaleY));
+                    }
+                    else if (objectData["name"] == "Barrel")
                     {
-                        float scalex = float(objectData["width"]) / tile.tileWidth;
-                        float scaley = float(objectData["height"]) / tile.tileHeight;
-                        layer->entities.push_back(
-                            new Barrel
-                            (
-                                sf::Vector2f(objectData["x"] + x, objectData["y"] + y - float(objectData["height"])),
-                                sf::FloatRect(x + objectData["x"] + tile.hitbox.hitbox.left * scalex, y + objectData["y"] - objectData["height"] + tile.hitbox.hitbox.top * scaley, tile.hitbox.hitbox.width * scalex, tile.hitbox.hitbox.height * scaley),
-                                scalex,
-                                scaley
-                            )
-                        );
+                        layer->entities.push_back(new Barrel(spritePosition, hitbox, scaleX, scaleY));
                     }
                     else if (objectData["name"] == "Cage")
                     {
-						float scalex = float(objectData["width"]) / tile.tileWidth;
-						float scaley = float(objectData["height"]) / tile.tileHeight;
-                        
-                        layer->entities.push_back(
-                            new Cage(
-                                sf::Vector2f(objectData["x"] + x, objectData["y"] + y - float(objectData["height"])),
-                                sf::FloatRect(x + objectData["x"] + tile.hitbox.hitbox.left * scalex, y + objectData["y"] - objectData["height"] + tile.hitbox.hitbox.top * scaley, tile.hitbox.hitbox.width* scalex, tile.hitbox.hitbox.height* scaley),
-                                scalex,
-                                scaley)
-                        );
+                        layer->entities.push_back(new Cage(spritePosition, hitbox, scaleX, scaleY));
                     }
                     else if (objectData["name"] == "SpikeFloor")
                     {
-                        float scalex = float(objectData["width"]) / tile.tileWidth;
-                        float scaley = float(objectData["height"]) / tile.tileHeight;
-                        layer->entities.push_back(
-                            new SpikeFloor
-                            (
-                                sf::Vector2f(objectData["x"] + x, objectData["y"] + y - float(objectData["height"])),
-                                sf::FloatRect(x + objectData["x"] + tile.hitbox.hitbox.left * scalex, y + objectData["y"] - objectData["height"] + tile.hitbox.hitbox.top * scaley, tile.hitbox.hitbox.width * scalex, tile.hitbox.hitbox.height * scaley),
-                                scalex,
-                                scaley
-                            )
-						);
+                        layer->entities.push_back(new SpikeFloor(spritePosition, hitbox, scaleX, scaleY));
                     }
                     else
                     {
-						float scalex = float(objectData["width"]) / tile.tileWidth;
-						float scaley = float(objectData["height"]) / tile.tileHeight;
-
                         layer->entities.push_back(
-                            new Decorator
-                            (
-                                objectData["name"],
-                                tile.File,
-                                sf::Vector2f(objectData["x"] + x, objectData["y"] + y - float(objectData["height"])),
-                                sf::FloatRect(x+objectData["x"] + tile.hitbox.hitbox.left*scalex,y+ objectData["y"] - objectData["height"] + tile.hitbox.hitbox.top  * scaley, tile.hitbox.hitbox.width* scalex, tile.hitbox.hitbox.height* scaley),
-                                scalex,
-                                scaley
-                            )
-                        );
+                            new Decorator(objectData["name"], tile.File, spritePosition, hitbox, scaleX, scaleY));
                     }
                 }
             }
@@ -501,10 +449,6 @@ bool TileMap::update(sf::Time dt)
 {
     camera.update(dt); 
     //Character* player = nullptr; 
-    if(PushQueueEntities.size() > 0)
-    {
-        std::cerr << "Check the first list in queue : " << PushQueueEntities[0]->name << std::endl;
-    }
 
     /*for (auto& x : entities)
     {
@@ -607,7 +551,6 @@ void TileMap::updateQueueEntities()
     {
         if (entity)
         {
-            //std::cerr << "pushing entity :" << entity->name << ' ' << entity->position.x << ' ' << entity->position.y << '\n';
             entities.push_back(entity);
         }
     }
@@ -619,7 +562,6 @@ void TileMap::updateQueueEntities()
         auto it = std::find(entities.begin(), entities.end(), entity);
         if (it != entities.end())
         {
-            //std::cerr << "entity pop\n";
             entities.erase(it);
         }
     }
@@ -628,7 +570,6 @@ void TileMap::updateQueueEntities()
     {
         if (entity)
         {
-            //std::cerr << "Deleting entity: " << entity->name << " at position: " << entity->position.x << ", " << entity->position.y << std::endl;
             delete entity; // Clean up the entity if it was dynamically allocated
         }
     }
@@ -704,7 +645,6 @@ void TileMap::handleCollision()
         {
             if (isCollide(entity, other))
             {
-                //std::cerr << "Collision detected between " << entity->name << " and " << other->name << std::endl;
                 other->collide(entity); 
                 entity->collide(other); 
             }
@@ -716,7 +656,6 @@ void TileMap::handleCollision()
         {
             if(isCollide(updateEntities[i],updateEntities[j])) 
             {
-                //std::cerr << "Collision detected between " << updateEntities[i]->name << " and " << updateEntities[j]->name << std::endl;
 				updateEntities[i]->collide(updateEntities[j]);
                 updateEntities[j]->collide(updateEntities[i]);
             }

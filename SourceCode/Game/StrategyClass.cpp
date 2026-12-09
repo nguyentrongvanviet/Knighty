@@ -9,8 +9,6 @@ IWeaponAnimation::IWeaponAnimation(float TotalTime, float scale, sf::Texture* te
         sprite.setPosition(position);
         sprite.setOrigin(middlePosition.x * texture->getSize().x, 
                          middlePosition.y * texture->getSize().y);
-        std::cerr << "Middle Position: " 
-                  << middlePosition.x << ", " << middlePosition.y << std::endl;
         CurrentTime = TotalTime;
     }
 }

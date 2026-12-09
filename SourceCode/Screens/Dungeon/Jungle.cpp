@@ -20,7 +20,6 @@ Jungle::Jungle(StateStack& stack,Context context):
 		{
 			if (auto chest = dynamic_cast<Chest*>(x))
 			{
-				std::cerr << "Chest found in state: " << this << std::endl;
 				chest->setItems(weaponLoader->LoadRandomWeapon()); // Set a random weapon for the chest
 			} else if (auto explosiveBarrel = dynamic_cast<ExplosiveBarrel*>(x))
             {

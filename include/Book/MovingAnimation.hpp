@@ -68,8 +68,6 @@ public:
             uvRect.width = int(texture->getSize().x / float(imageCount.x));
             uvRect.height = int(texture->getSize().y / float(imageCount.y));
             sprite.setTexture(*texture);
-        }else {
-            std::cerr << "MovingAnimation: Texture is null, sprite will not be drawn." << std::endl;
         }
         sprite.setScale(-scale, scale);
         mask = 0; 
@@ -89,8 +87,6 @@ public:
             uvRect.width = int(texture->getSize().x / float(imageCount.x));
             uvRect.height = int(texture->getSize().y / float(imageCount.y));
             sprite.setTexture(*texture);
-        }else {
-            std::cerr << "MovingAnimation: Texture is null, sprite will not be drawn." << std::endl;
         }
         sprite.setScale(-scale, scale);
         mask = 0; 

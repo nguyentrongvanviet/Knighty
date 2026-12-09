@@ -12,7 +12,6 @@ int AIZulan::getNumTimesToShoot(std::string weaponName) const
 	
 	if(NumShootPerSkill.find(weaponName) != NumShootPerSkill.end())
 	{
-		std::cerr << "Number of times to shoot with weapon " << weaponName << ": " << NumShootPerSkill.at(weaponName) << std::endl;
 		return NumShootPerSkill.at(weaponName);
 	} else return 5;
 }
@@ -63,7 +62,6 @@ void AIZulan::update(Enemy* mob, Entity* target, sf::Time dt)
 					ShootTime++;
 					if(ShootTime >= getNumTimesToShoot(CurrentWeapon))
 					{
-						//std::cerr << "Finished shooting with weapon: " << CurrentWeapon << ' ' << " - " << getNumTimesToShoot(CurrentWeapon) << std::endl;
 						isShooting = false;
 						ElapseTime = 0.0f;
 					}

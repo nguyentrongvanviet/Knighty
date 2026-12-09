@@ -50,7 +50,6 @@ public:
         sf::Texture* bombText = &ResourceManager::getInstance().get<sf::Texture>(Textures::ID::bomb);
         float posX = self.getStat("TargetPosX");
         float posY = self.getStat("TargetPosY");
-        std::cerr << "Position X: " << posX << ", Y: " << posY << std::endl;
         // normalize the direction vector
         sf::Vector2f direction = sf::Vector2f(posX, posY) - target->getPosition();
         float Angle = std::atan2(direction.y, direction.x); // Calculate the angle of the throw

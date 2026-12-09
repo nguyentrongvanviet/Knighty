@@ -38,11 +38,9 @@ void Ally_MovingAnimation::handleCollision(const Entity* other)
             temp.y = oldPosition.y;
         }
         position = temp;
-        std::cout << " COLLIDE" << std::endl;
     }
 
 
-    //std::cout << oldPosition.x << " " << oldPosition.y << " collided with " << other->name << std::endl;
     setSpritePosition();
 }
 

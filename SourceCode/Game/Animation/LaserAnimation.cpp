@@ -39,7 +39,6 @@ MovingAnimation(texture, sf::Vector2u(1.f, 1.f), 0, position, 1.0f, middlePositi
     float spriteWidth = sprite.getGlobalBounds().width;
     supportSprite.setTexture(*texture);
     scale = distance / spriteWidth;
-    std::cerr << "First scale: " << scale << ' ' <<distance << ' ' << spriteWidth << ' ' << std::endl;
     sprite.setScale(scale, 1.0f);
     sprite.setOrigin(0.0f, sprite.getGlobalBounds().height / 2.0f); // Center the sprite vertically
     supportSprite.setScale(scale, 1.0f);
@@ -48,8 +47,6 @@ MovingAnimation(texture, sf::Vector2u(1.f, 1.f), 0, position, 1.0f, middlePositi
     if(BallTexture->loadFromFile("Media/Assets/Projectiles/LaserBall.png")) {
         ballSprite1.setTexture(*BallTexture);
         ballSprite2.setTexture(*BallTexture);
-    } else {
-        std::cerr << "Failed to load LaserBall texture." << std::endl;
     }
 }
 

@@ -1,0 +1,6 @@
+dist/
+public/assets/
+public/world.json
+world.generated.json
+node_modules/
+.sites-checkout/

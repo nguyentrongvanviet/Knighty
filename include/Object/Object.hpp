@@ -26,7 +26,6 @@ public:
 	}
     virtual bool update(sf::Time dt)
     {
-		//std::cout << "Update Object: " << name << std::endl;
         interactingAnimation->update(dt); 
         return 0;
     }

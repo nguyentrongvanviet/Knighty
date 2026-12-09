@@ -35,7 +35,6 @@ void Projectile2::addTrailEffect(std::unique_ptr<IStatusEffect> effect)
 void Projectile2::addEffect(IStatusEffect* effect)
 {
     if (effect) {
-        std::cerr << "Adding effect to proj\n";
         ProjectileEffects.push_back(effect);
     }
 }
@@ -187,7 +186,6 @@ void Projectile2::setSpriteRotation(float angle)
 Projectile2::Projectile2(std::string name, float lifeTime, sf::Vector2f position, State* currentMap, sf::Texture texture)
 : Entity(name, position), currentMap(currentMap) {
     // Load the projectile texture
-    std::cerr << "Warning : Using texture from memory, make sure the texture is valid and not destroyed before using it" << std::endl;
     this->texture = texture;
     attributes["MaxLifeTime"] = lifeTime; // Set the maximum lifetime of the projectile
     attributes["CurrentLifeTime"] = 0.0f; // Initialize current lifetime to 0
@@ -239,9 +237,8 @@ std::unique_ptr<IMovement> movement, std::unique_ptr<ICollision> collision , std
     sprite.setOrigin(texture.getSize().x / 2.f, texture.getSize().y);
     if (movingAnimation) {
         if (auto laserAnimation = dynamic_cast<LaserAnimation*>(movingAnimation.get())) {
-            std::cerr << "Projectile2: Moving animation is a LaserAnimation." << std::endl;
             laserAnimation->setOwner(this);
-        } else std::cerr << "Projectile2: Moving animation is not a LaserAnimation." << std::endl;
+        }
     }
 }
 
@@ -249,9 +246,6 @@ Projectile2* Projectile2::clone(sf::Vector2f direction) const {
     auto *proj = new Projectile2(name, getAttribute("MaxLifeTime"), position, currentMap, texturePath);
     proj->movementStrategy = movementStrategy ? movementStrategy->clone() : nullptr;
     proj->collisionStrategy = collisionStrategy ? collisionStrategy->clone() : nullptr;
-    if(proj->collisionStrategy){
-        std::cerr << "Cloning projectile with collision strategy" << std::endl;
-    } else std::cerr << "WARNING : Cloning projectile without collision strategy" << std::endl;
     proj->movementStrategy->setDirection(direction); // Set the direction for the cloned projectile
     proj->setAttribute("CurrentLifeTime", 0.0f); // Reset the
     if(movingAnimation) {
@@ -273,7 +267,6 @@ sf::Vector2f Projectile2::getProjDirection(Entity *other) const {
     {
         return other->getPosition() - position;
     }
-    std::cerr << "Warning: No movement strategy set and no entity to calculate. RETURN THE DIRECTION TO THE RIGHT\n";
     return sf::Vector2f(0.0f, 5.0f);
 }
 

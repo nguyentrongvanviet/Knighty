@@ -1,0 +1,15 @@
+{
+  "name": "knighty-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-world": "node prepare-world.mjs",
+    "start": "node local.mjs",
+    "build": "node build.mjs",
+    "test": "node --test room.test.mjs",
+    "test:realtime": "node realtime-check.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

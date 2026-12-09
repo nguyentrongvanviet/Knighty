@@ -16,7 +16,6 @@ public:
     ~Hitbox();
     sf::FloatRect hitbox; // Hitbox of the entity
 	bool isExist() const { return exist; } // Check if the hitbox exists
-    void print()const;
     void set(const Hitbox& hitbox)
     {
         this->hitbox = hitbox.hitbox; 

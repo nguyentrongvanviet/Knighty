@@ -112,7 +112,6 @@ void Zulan_MovingAnimation::handleCollision(const Entity* other)
         position = temp;
     }
 
-    //std::cout << oldPosition.x << " " << oldPosition.y << " collided with " << other->name << std::endl;
     setSpritePosition();
 }
 

@@ -1,0 +1,85 @@
+:root {
+  color-scheme: dark;
+  --ink: #111a22;
+  --panel: #152029;
+  --line: #32454e;
+  --text: #f6efd8;
+  --muted: #b3c0bf;
+  --gold: #f7c968;
+  --teal: #9be4d6;
+  font: 16px/1.45 "Trebuchet MS", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; color: var(--text); background: #121e22; }
+button, input { font: inherit; }
+button { min-height: 42px; padding: 9px 14px; border: 1px solid #4d6871; border-radius: 8px; color: var(--text); background: #233744; font-weight: 700; cursor: pointer; }
+button:hover { background: #31495a; }
+button:disabled { cursor: wait; opacity: .55; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.primary { color: #281b0b; background: var(--gold); border-color: #ffda87; box-shadow: 0 3px 0 #9b6433; }
+.primary:hover { background: #ffda86; }
+.quiet { min-height: 32px; color: var(--muted); padding: 4px 10px; background: transparent; }
+[hidden] { display: none !important; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; touch-action: none; }
+.in-combat #game { cursor: crosshair; }
+.front { position: relative; min-height: 100%; display: grid; place-items: center; padding: 20px 14px 58px; background: radial-gradient(ellipse at center, #12191c47 0%, #0c1619a0 65%, #0a1117e6 100%); }
+.gate { width: min(100%, 438px); background: linear-gradient(145deg, #192831f7, #10191ffb);
+  border: 1px solid #49616b; border-radius: 17px; padding: 27px 32px 19px; text-align: center;
+  box-shadow: 0 19px 65px #081013be, inset 0 0 0 4px #10191f, inset 0 0 0 5px #3d5055; }
+.logo-icon { display: grid; place-items: center; width: 60px; height: 62px; margin: 0 auto 6px; background: #203746; clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%); }
+.logo-icon span { display: block; width: 44px; height: 44px; background: var(--gold); clip-path: polygon(5% 31%, 20% 31%, 20% 20%, 36% 20%, 36% 14%, 64% 14%, 64% 20%, 80% 20%, 80% 31%, 95% 31%, 95% 58%, 81% 58%, 81% 76%, 63% 76%, 63% 86%, 37% 86%, 37% 76%, 19% 76%, 19% 58%, 5% 58%, 5% 31%, 24% 31%, 24% 49%, 76% 49%, 76% 31%); }
+h1 { margin: 0; font: 800 clamp(54px, 8vw, 76px)/1.01 Georgia, serif; letter-spacing: -.064em; color: var(--gold); text-shadow: 0 4px #714c34; }
+.tagline { color: var(--muted); margin: 12px 0 24px; }
+.fields { display: grid; gap: 8px; text-align: left; }
+label { font-size: .91rem; font-weight: 700; color: var(--text); }
+input { width: 100%; min-height: 44px; padding: 10px 12px; color: var(--text); background: #0c151d; border: 1px solid #425b67; border-radius: 8px; }
+input::placeholder { color: #8296a4; }
+#room-code { text-transform: uppercase; letter-spacing: .07em; }
+label + input { margin-bottom: 5px; }
+.join-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+#create { width: 100%; margin-top: 14px; }
+.feedback { color: var(--teal); font-size: .9rem; min-height: 1.3em; margin: 10px 0 2px; }
+.feedback[data-error="true"] { color: #ffac9f; }
+.controls-hint { position: fixed; bottom: 17px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; color: #e6e1c8; font-size: .91rem; text-shadow: 0 1px 2px #000; }
+kbd { min-width: 22px; margin-right: 3px; padding: 2px 5px; border: 1px solid #657680; background: #16222b; border-radius: 4px; font: 700 .8rem/1 system-ui, sans-serif; }
+.hud { position: fixed; inset: 0; pointer-events: none; padding: 14px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: min-content 1fr min-content; gap: 8px; }
+.hud button, .room-box, .party-box { pointer-events: auto; }
+.room-box, .party-box, .stage-box { padding: 10px 12px; background: #101a22e8; border: 1px solid #455d67; border-radius: 10px; box-shadow: 0 5px 20px #080e1560; }
+.room-box { align-self: start; justify-self: start; min-width: 235px; }
+.party-box { align-self: start; justify-self: end; min-width: 210px; }
+.room-head, .room-meta, .party-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.room-head { color: var(--gold); font-size: 1.14rem; margin-bottom: 7px; }
+.room-head span, .party-head span { font-size: .89rem; color: var(--muted); }
+.room-meta small { display: block; color: var(--muted); }
+.room-meta b { letter-spacing: .14em; font: 700 1.1rem ui-monospace, monospace; }
+.room-meta button { font-size: .87rem; }
+#room-status:empty { display: none; }
+#party { padding: 0; margin: 9px 0; list-style: none; display: grid; gap: 5px; }
+#party li { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; font-size: .9rem; }
+#party li span:first-child { max-width: 145px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#party li meter { width: 48px; height: .7rem; accent-color: var(--teal); }
+.stage-box { grid-column: 1 / -1; grid-row: 3; justify-self: center; display: flex; align-items: center; gap: 12px; max-width: min(100%, 460px); }
+.stage-box p { margin: 0; font-weight: 700; }
+.stage-box button { white-space: nowrap; }
+.touch { display: none; }
+.touch-actions { display: flex; align-items: end; gap: 7px; }
+@media (max-width: 550px) {
+  .gate { padding-inline: 22px; }
+  .hud { padding: 8px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .room-box, .party-box { min-width: 0; width: 100%; padding: 8px; }
+  .room-meta button { font-size: .72rem; padding-inline: 6px; }
+  .room-meta b { font-size: .94rem; }
+  #party li { gap: 4px; }
+  #party li span:first-child { max-width: 90px; }
+  #party li meter { width: 34px; }
+  .stage-box { font-size: .88rem; }
+}
+@media (pointer: coarse) {
+  .controls-hint { display: none; }
+  .touch { position: fixed; display: flex; align-items: end; justify-content: space-between; padding: 0 12px;
+    inset: auto 0 82px; pointer-events: none; }
+  .touch button { min-width: 47px; min-height: 47px; touch-action: none; opacity: .9; }
+  .directions { display: grid; grid-template-columns: repeat(3, 47px); gap: 3px; }
+  .directions button:first-child { grid-column: 2; }
+  .directions button:nth-child(2) { grid-column: 1; grid-row: 2; }
+}

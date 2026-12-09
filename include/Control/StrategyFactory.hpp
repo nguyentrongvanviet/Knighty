@@ -64,7 +64,6 @@ public:
     static IStatusEffect* createEffectBehavior(const json& data, CameraManager* cameraManager = nullptr, Entity* target = nullptr)
     {
         auto it = effectBehaviorRegistry().find(data.at("type").get<std::string>());
-        std::cerr << "Creating effect behavior of type: " << data.at("type").get<std::string>() << std::endl;
         if (it != effectBehaviorRegistry().end())
         {
             return it->second(data, cameraManager, target);

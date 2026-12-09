@@ -15,10 +15,8 @@ void MeleeCollisionBehavior::collide(Entity& self, const Entity* other) {
     }
 
     if (self.type == Entity::Type::AllyProjectile && other->type == Entity::Type::EnemyProjectile) {
-        std::cerr << "Ally projectile hit enemy\n";
         Worldmap->popEntity(nonConstOther); // Remove the projectile from the worldmap
     } else if (self.type == Entity::Type::EnemyProjectile && other->type == Entity::Type::AllyProjectile) {
-        std::cerr << "Enemy projectile hit ally\n";
         Worldmap->popEntity(nonConstOther); // Remove the projectile from the worldmap
     }
 
@@ -27,7 +25,6 @@ void MeleeCollisionBehavior::collide(Entity& self, const Entity* other) {
             nonConstOther->knockBack(projectile, 1000.0f, nonConstOther);
             nonConstOther->takeDamage(static_cast<int>(projectile->getAttribute("Damage")));
             if(auto character = dynamic_cast<Character*>(nonConstOther)) {
-                std::cerr << "Activating effect on character\n";
                 projectile->activateEffect(character);
             }
         } else if (projectile->type == Entity::Type::AllyProjectile && other->type == Entity::Type::Enemy) {
@@ -37,7 +34,6 @@ void MeleeCollisionBehavior::collide(Entity& self, const Entity* other) {
             nonConstOther->takeDamage(static_cast<int>(projectile->getAttribute("Damage")));
             nonConstOther->knockBack(projectile, 5000.0f, nonConstOther);
             if(auto character = dynamic_cast<Character*>(nonConstOther)) {
-                std::cerr << "Activating effect on character\n";
                 projectile->activateEffect(character);
             }
             return;

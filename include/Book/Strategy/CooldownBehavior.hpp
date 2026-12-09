@@ -4,7 +4,7 @@
 class BasicCooldownBehavior : public ICooldownBehavior
 {
 public:
-    BasicCooldownBehavior(float cooldownTime) : ICooldownBehavior(cooldownTime) {std::cout << "BasicCooldownBehavior created with cooldown time: " << cooldownTime << std::endl;}
+    BasicCooldownBehavior(float cooldownTime) : ICooldownBehavior(cooldownTime) {}
 
     void update(const sf::Time& dt) override {
         if (currentCooldown < cooldownTime) {

@@ -1,4 +1,5 @@
 {
+    "cmake.useCMakePresets": "always",
     "files.associations": {
         "iostream": "cpp",
         "string": "cpp",

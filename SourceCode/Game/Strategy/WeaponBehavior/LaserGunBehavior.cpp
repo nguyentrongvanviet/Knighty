@@ -12,10 +12,6 @@ void laserGunBehavior::activate(Weapon2& self, Entity* target) {
     sf::Vector2f direction = sf::Vector2f(posX, posY) - SpawnPosition;
     Raycaster raycaster(Worldmap);
     RaycastHit raycast = raycaster.cast(SpawnPosition, direction, 2000.0f); // Cast a ray from the spawn position towards the target
-    if(raycast.entity)
-    {
-        std::cerr << "Laser hit entity: " << raycast.entity->name << " at position: " << raycast.position.x << ", " << raycast.position.y << std::endl;
-    } else std::cerr << "Laser did not hit any entity." << std::endl;
     auto proj = new Projectile2(
             "Aim Target",
             0.5f, // as seconds represent life time of the projectile
@@ -25,7 +21,6 @@ void laserGunBehavior::activate(Weapon2& self, Entity* target) {
             std::make_unique<LaserAimMovement>(0.0f, SpawnPosition, raycast.position, Worldmap), // Laser beam movement strategy
             nullptr
         );
-        std::cerr << "Creating laser aim animation.\n";
         std::unique_ptr<MovingAnimation> animation = std::make_unique<laserAimAnimation>
         (
             SpawnPosition, 

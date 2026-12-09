@@ -1,3 +1,0 @@
-V:/Game/build/CMakeFiles/Game.dir
-V:/Game/build/CMakeFiles/ALL_BUILD.dir
-V:/Game/build/CMakeFiles/ZERO_CHECK.dir
